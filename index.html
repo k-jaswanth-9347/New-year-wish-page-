@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Universe Made For You 💜</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#080018;color:white;
+ font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden;
+}
+#stars,#fireworks{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;
+}
+#stars{z-index:0}
+#fireworks{z-index:5}
+section{
+ position:relative;z-index:1;min-height:100vh;
+ padding:65px 18px;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;
+}
+.hero{
+ background:radial-gradient(ellipse,#54208066,transparent 70%);
+}
+.small{color:#d6aaff;letter-spacing:4px;font-size:11px;margin-bottom:25px}
+h1{
+ font-size:clamp(38px,9vw,70px);
+ color:#f0d6ff;text-shadow:0 0 25px #bd69ff;
+ margin-bottom:20px;
+}
+h2{color:#e5c0ff;font-size:30px;margin-bottom:22px}
+p{max-width:650px;color:#e6d8f2;line-height:1.9;font-size:16px}
+button{
+ border:1px solid #d6a1ff;
+ background:linear-gradient(120deg,#67239b,#ad50c7);
+ color:white;padding:14px 24px;border-radius:30px;
+ margin-top:25px;font-size:15px;cursor:pointer;
+ box-shadow:0 0 20px #a64bc955;
+}
+.heart{font-size:45px;animation:beat 1.5s infinite;margin:20px}
+@keyframes beat{50%{transform:scale(1.2)}}
+
+.gallery{
+ width:100%;max-width:700px;display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;margin:30px auto;
+}
+.photo{
+ background:#ffffff15;padding:9px;border-radius:15px;
+ border:1px solid #c78aff;
+ box-shadow:0 0 20px #a64bc955;
+}
+.photo img{
+ width:100%;height:220px;object-fit:cover;
+ border-radius:9px;display:block;
+}
+.caption{padding:12px 2px 5px;color:#f0d5ff;font-size:13px}
+.photo:last-child{grid-column:1/-1;width:70%;justify-self:center}
+
+.message-box{
+ width:100%;max-width:620px;min-height:190px;
+ background:#642a8b33;border:1px solid #a968d8;
+ border-radius:20px;padding:28px;
+ box-shadow:0 0 30px #923cba33;
+}
+#typedMessage{white-space:pre-wrap;text-align:left}
+.final{background:radial-gradient(ellipse,#702a9b55,transparent 70%)}
+
+@media(max-width:500px){
+ .gallery{grid-template-columns:1fr;max-width:340px}
+ .photo:last-child{grid-column:auto;width:100%}
+ .photo img{height:250px}
+ h2{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+
+<!-- OPENING -->
+<section class="hero">
+ <div class="small">✦ A LITTLE SURPRISE FOR YOU ✦</div>
+ <h1>Hey, Beautiful ✨</h1>
+ <div class="heart">💜</div>
+ <h2>Happy New Year 2027</h2>
+ <p>
+ A new year, a new beginning, and a little surprise
+ for someone who makes ordinary moments feel special.
+ </p>
+ <button onclick="go('memories')">Enter Your Universe ✨</button>
+</section>
+
+<!-- HER PHOTOS -->
+<section id="memories">
+ <div class="small">✦ FIVE LITTLE MEMORIES ✦</div>
+ <h2>A Star That Shines Differently 🌙</h2>
+ <p>Some pictures don't need many words. They simply make you smile.</p>
+
+ <div class="gallery">
+  <div class="photo">
+   <img src="photos/photo1.jpg" alt="Memory 1">
+   <div class="caption">Your beautiful smile 💜</div>
+  </div>
+  <div class="photo">
+   <img src="photos/photo2.jpg" alt="Memory 2">
+   <div class="caption">A little sunshine 🌸</div>
+  </div>
+  <div class="photo">
+   <img src="photos/photo3.jpg" alt="Memory 3">
+   <div class="caption">Simply lovely ✨</div>
+  </div>
+  <div class="photo">
+   <img src="photos/photo4.jpg" alt="Memory 4">
+   <div class="caption">A moment to remember 🌙</div>
+  </div>
+  <div class="photo">
+   <img src="photos/photo5.jpg" alt="Memory 5">
+   <div class="caption">Keep shining always 💫</div>
+  </div>
+ </div>
+ <button onclick="go('message')">A Little Message For You 💌</button>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+ <div class="small">✦ A MESSAGE FROM MY HEART ✦</div>
+ <h2>Just For You 💗</h2>
+ <div class="message-box">
+  <p id="typedMessage"></p>
+ </div>
+ <button onclick="showMessage()">Open My Message ❤️</button>
+ <button onclick="go('final')">One Last Surprise 🌌</button>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+ <div class="small">✦ MY WISH FOR YOU ✦</div>
+ <div class="heart">💜</div>
+ <h1>Keep Shining!</h1>
+ <p>
+ May 2027 bring you endless happiness,
+ beautiful memories, peaceful days,
+ success in your dreams and countless reasons to smile.
+ </p>
+ <p style="margin-top:25px">
+ I hope you never lose that beautiful smile.
+ You deserve all the little happiness this universe has to offer.
+ </p>
+ <h2 style="margin-top:35px">Happy New Year! 🥂</h2>
+ <p style="margin-top:25px">
+ With lots of warm wishes,<br>
+ <strong style="color:#e8baff">Someone wishing you the best 💜</strong>
+ </p>
+ <button onclick="celebrate()">Make a Wish! 🎆</button>
+</section>
+
+<footer style="position:relative;z-index:1;padding:25px;color:#c5a5dd">
+ Made with a little creativity and a lot of warmth. 💜
+</footer>
+
+<script>
+// NAVIGATION
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// STARS
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ fireCanvas.width=innerWidth;
+ fireCanvas.height=innerHeight;
+}
+function createStars(){
+ stars=Array.from({length:160},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.6+.3,
+  a:Math.random()*6,
+  speed:.01+Math.random()*.025
+ }));
+}
+function drawStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ stars.forEach(s=>{
+  s.a+=s.speed;
+  ctx.globalAlpha=(Math.sin(s.a)+1)/2;
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(drawStars);
+}
+
+// TYPING MESSAGE
+const message=`Hey! 💜
+
+As this beautiful new year begins, I just wanted to wish you something truly special.
+
+May your days be filled with happiness, your heart with peace, and your life with beautiful surprises.
+
+May every little dream you carry find its way towards becoming reality.
+
+Keep smiling, keep being yourself, and never stop shining.
+
+I'm genuinely glad our paths crossed. I hope 2027 gives you countless reasons to smile and memories worth cherishing.
+
+You deserve all the happiness in the world.
+
+Happy New Year! 🥰✨`;
+
+let started=false;
+function showMessage(){
+ if(started)return;
+ started=true;
+ let i=0;
+ const el=document.getElementById("typedMessage");
+ function type(){
+  if(i<message.length){
+   el.textContent+=message[i++];
+   setTimeout(type,35);
+  }
+ }
+ type();
+}
+
+// FIREWORKS
+const fireCanvas=document.getElementById("fireworks");
+const fctx=fireCanvas.getContext("2d");
+let particles=[];
+
+function burst(){
+ let x=Math.random()*innerWidth;
+ let y=Math.random()*innerHeight*.65;
+ for(let i=0;i<65;i++){
+  let a=Math.random()*Math.PI*2;
+  let speed=Math.random()*5+1;
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed,
+   life:70,
+   color:`hsl(${260+Math.random()*70},100%,75%)`
+  });
+ }
+}
+function animate(){
+ fctx.clearRect(0,0,fireCanvas.width,fireCanvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;
+  fctx.globalAlpha=p.life/70;
+  fctx.fillStyle=p.color;
+  fctx.beginPath();
+  fctx.arc(p.x,p.y,2,0,Math.PI*2);
+  fctx.fill();
+ });
+ fctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(animate);
+}
+function celebrate(){
+ for(let i=0;i<8;i++)setTimeout(burst,i*350);
+}
+
+resize();
+createStars();
+drawStars();
+animate();
+window.addEventListener("resize",()=>{
+ resize();
+ createStars();
+});
+</script>
+</body>
+</html>
