@@ -4,213 +4,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090019">
-<title>A Little Universe Made For You 💜</title>
+<meta name="theme-color" content="#080018">
+<title>A Little Universe For You 💜</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#080018;color:white;
+  font-family:Georgia,serif;
+  text-align:center;overflow-x:hidden
+}
+#stars,#fireworks{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none
+}
+#stars{z-index:0}
+#fireworks{z-index:5}
+
+section{
+  position:relative;z-index:1;
+  min-height:100vh;padding:65px 20px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center
+}
+.hero,.final{
+  background:radial-gradient(ellipse,#7025a655,transparent 70%)
+}
+.small{
+  color:#d9aaff;letter-spacing:4px;
+  font-size:11px;margin-bottom:25px
+}
+h1{
+  font-size:clamp(38px,9vw,72px);
+  color:#f1d9ff;text-shadow:0 0 25px #bd69ff;
+  margin-bottom:20px
+}
+h2{
+  color:#e5c0ff;
+  font-size:clamp(25px,6vw,35px);
+  margin-bottom:22px
+}
+p{
+  max-width:650px;color:#e6d8f2;
+  line-height:1.9;font-size:16px
+}
+button{
+  border:1px solid #d6a1ff;
+  background:linear-gradient(120deg,#67239b,#ad50c7);
+  color:white;padding:15px 25px;
+  border-radius:30px;margin-top:25px;
+  font-size:15px;cursor:pointer;
+  box-shadow:0 0 20px #a64bc955
+}
+button:active{transform:scale(.96)}
+.heart{
+  font-size:48px;margin:22px;
+  animation:heartbeat 1.5s infinite
+}
+@keyframes heartbeat{
+  50%{transform:scale(1.2)}
 }
 
-html {
-  scroll-behavior: smooth;
+/* GALLERY */
+
+.gallery{
+  width:100%;max-width:650px;
+  display:flex;flex-direction:column;
+  gap:30px;margin:35px auto
+}
+.photo{
+  background:#ffffff12;padding:12px;
+  border-radius:18px;border:1px solid #c78aff;
+  box-shadow:0 0 25px #a64bc955
+}
+.photo:nth-child(1){transform:rotate(-1deg)}
+.photo:nth-child(2){transform:rotate(1deg)}
+.photo:nth-child(3){transform:rotate(-1deg)}
+
+.photo img{
+  width:100%;height:320px;
+  object-fit:cover;border-radius:12px;
+  display:block
 }
 
-body {
-  background: #080018;
-  color: white;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
+/* THIRD PHOTO: ORIGINAL FULL IMAGE */
+
+.photo.third img{
+  height:auto;
+  max-height:650px;
+  min-height:0;
+  object-fit:contain;
+  background:#120727
 }
-
-#stars, #fireworks {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-#stars { z-index: 0; }
-#fireworks { z-index: 5; }
-
-section {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  padding: 65px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero {
-  background:
-    radial-gradient(ellipse at center,
-    #7025a655, transparent 70%);
-}
-
-.small {
-  color: #d9aaff;
-  letter-spacing: 4px;
-  font-size: 11px;
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-size: clamp(38px, 9vw, 72px);
-  color: #f1d9ff;
-  text-shadow: 0 0 25px #bd69ff;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #e5c0ff;
-  font-size: clamp(25px, 6vw, 35px);
-  margin-bottom: 22px;
-}
-
-p {
-  max-width: 650px;
-  color: #e6d8f2;
-  line-height: 1.9;
-  font-size: 16px;
-}
-
-button {
-  border: 1px solid #d6a1ff;
-  background: linear-gradient(120deg,#67239b,#ad50c7);
-  color: white;
-  padding: 15px 25px;
-  border-radius: 30px;
-  margin-top: 28px;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 0 20px #a64bc955;
-  transition: .3s;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-.heart {
-  font-size: 48px;
-  margin: 22px;
-  animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.2); }
-}
-
-/* PHOTO GALLERY */
-
-.gallery {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  margin: 35px auto;
-}
-
-.photo {
-  background: #ffffff12;
-  padding: 12px;
-  border-radius: 18px;
-  border: 1px solid #c78aff;
-  box-shadow: 0 0 25px #a64bc955;
-  transition: .4s;
-}
-
-.photo:nth-child(1) { transform: rotate(-2deg); }
-.photo:nth-child(2) { transform: rotate(2deg); }
-.photo:nth-child(3) { transform: rotate(-1deg); }
-
-.photo:active {
-  transform: scale(1.02);
-}
-
-.photo img {
-  width: 100%;
-  height: 320px;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-}
-
-.caption {
-  padding: 15px 5px 8px;
-  color: #f0d5ff;
-  font-size: 15px;
+.caption{
+  padding:15px 5px 8px;
+  color:#f0d5ff;font-size:15px
 }
 
 /* MESSAGE */
 
-.message-box {
-  width: 100%;
-  max-width: 620px;
-  min-height: 250px;
-  background: #642a8b33;
-  border: 1px solid #a968d8;
-  border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 0 30px #923cba33;
+.message-box{
+  width:100%;max-width:620px;
+  min-height:260px;
+  background:#642a8b33;
+  border:1px solid #a968d8;
+  border-radius:20px;padding:28px;
+  box-shadow:0 0 30px #923cba33
 }
-
-#typedMessage {
-  white-space: pre-wrap;
-  text-align: left;
-  line-height: 2;
+#typedMessage{
+  white-space:pre-wrap;
+  text-align:left;line-height:2
 }
-
-/* FINAL SCREEN */
-
-.final {
-  background:
-    radial-gradient(ellipse at center,
-    #702a9b55, transparent 70%);
-}
+.final p{margin-bottom:10px}
 
 /* SHOOTING STAR */
 
-.shooting {
-  position: fixed;
-  width: 100px;
-  height: 2px;
-  background: linear-gradient(90deg,transparent,#fff);
-  top: 15%;
-  left: -120px;
-  transform: rotate(-30deg);
-  animation: shooting 5s linear infinite;
-  z-index: 0;
-  pointer-events: none;
+.shooting{
+  position:fixed;width:100px;height:2px;
+  background:linear-gradient(90deg,transparent,#fff);
+  top:15%;left:-120px;
+  transform:rotate(-30deg);
+  animation:shooting 5s linear infinite;
+  z-index:0;pointer-events:none
 }
-
-@keyframes shooting {
-  0% { left: -120px; top: 15%; opacity: 0; }
-  10% { opacity: 1; }
-  60% { left: 110%; top: 65%; opacity: 0; }
-  100% { opacity: 0; }
+@keyframes shooting{
+  0%{left:-120px;top:15%;opacity:0}
+  10%{opacity:1}
+  60%{left:110%;top:65%;opacity:0}
+  100%{opacity:0}
 }
-
-footer {
-  position: relative;
-  z-index: 1;
-  padding: 25px;
-  color: #c5a5dd;
-  font-size: 12px;
+footer{
+  position:relative;z-index:1;
+  padding:25px;color:#c5a5dd;font-size:12px
 }
-
-@media(max-width:500px) {
-  section { padding: 60px 18px; }
-  .photo img { height: 280px; }
-  .message-box { padding: 22px; }
+@media(max-width:500px){
+  section{padding:60px 18px}
+  .photo img{height:280px}
+  .photo.third img{height:auto;max-height:650px}
+  .message-box{padding:22px}
 }
 </style>
 </head>
@@ -221,13 +153,12 @@ footer {
 <canvas id="fireworks"></canvas>
 <div class="shooting"></div>
 
-<!-- OPENING SCREEN -->
+<!-- OPENING -->
 
 <section class="hero" id="home">
 
   <div class="small">✦ A LITTLE SURPRISE FOR YOU ✦</div>
 
-  <!-- PERSONALIZE HER NAME HERE -->
   <h1>Hey, Beautiful ✨</h1>
 
   <div class="heart">💜</div>
@@ -236,7 +167,8 @@ footer {
 
   <p>
     A new year, a new beginning, and a little surprise
-    for someone who makes ordinary moments feel special.
+    for someone whose smile makes ordinary moments
+    feel a little more special.
   </p>
 
   <button onclick="go('memories')">
@@ -246,69 +178,74 @@ footer {
 </section>
 
 
-<!-- HER PHOTO GALLERY -->
+<!-- HER MEMORIES -->
 
 <section id="memories">
 
-  <div class="small">✦ THREE LITTLE MEMORIES ✦</div>
+  <div class="small">✦ A FEW MOMENTS ✦</div>
 
   <h2>A Star That Shines Differently 🌙</h2>
 
   <p>
-    In a universe filled with billions of stars,
-    some shine a little brighter.
-    And some smiles make the world a little more beautiful.
+    Among billions of stars in this universe,
+    some have a special way of catching our attention.
+    And some smiles are simply unforgettable.
   </p>
 
   <div class="gallery">
 
     <div class="photo">
-      <img src="photos/IMG-20261211-WA0075.jpg"
-           alt="Beautiful memory 1">
+      <img
+        src="photos/IMG-20261211-WA0075.jpg"
+        alt="Memory one">
       <div class="caption">
-        Your beautiful smile 💜
+        That beautiful smile 💜
       </div>
     </div>
 
     <div class="photo">
-      <img src="photos/IMG-20261225-WA0008.jpg"
-           alt="Beautiful memory 2">
+      <img
+        src="photos/IMG-20261225-WA0008.jpg"
+        alt="Memory two">
       <div class="caption">
-        A little sunshine in this universe 🌸
+        A little sunshine 🌸
       </div>
     </div>
 
-    <div class="photo">
-      <img src="photos/IMG-20261225-WA0011.jpg"
-           alt="Beautiful memory 3">
+    <div class="photo third">
+      <img
+        src="photos/IMG-20261225-WA0011.jpg"
+        alt="Memory three">
       <div class="caption">
-        Keep shining, always ✨
+        Simply you, beautifully you ✨
       </div>
     </div>
 
   </div>
 
   <button onclick="go('message')">
-    A Little Message For You 💌
+    There's Something I Want To Say 💌
   </button>
 
 </section>
 
 
-<!-- PERSONAL MESSAGE -->
+<!-- HEARTFELT MESSAGE -->
 
 <section id="message">
 
-  <div class="small">✦ A MESSAGE FROM MY HEART ✦</div>
+  <div class="small">✦ SOMETHING FROM MY HEART ✦</div>
 
-  <h2>Just For You 💗</h2>
+  <h2>A Little Note For You 💗</h2>
+
+  <div class="heart">💜</div>
 
   <div class="message-box">
     <p id="typedMessage"></p>
   </div>
 
   <button onclick="showMessage()">
-    Open My Message ❤️
+    Read My Little Note ❤️
   </button>
 
   <button onclick="go('final')">
@@ -318,7 +255,7 @@ footer {
 </section>
 
 
-<!-- FINAL SURPRISE -->
+<!-- FINAL WISH -->
 
 <section class="final" id="final">
 
@@ -326,7 +263,7 @@ footer {
 
   <div class="heart">💜</div>
 
-  <h1>Keep Shining!</h1>
+  <h1>Keep Smiling!</h1>
 
   <p>
     May 2027 bring you endless happiness,
@@ -334,20 +271,19 @@ footer {
     success in your dreams and countless reasons to smile.
   </p>
 
-  <p style="margin-top:25px">
-    I hope you never lose that beautiful smile.
-    You deserve all the little happiness
-    this universe has to offer.
+  <p style="margin-top:20px">
+    More laughter, more late-night conversations,
+    more little moments worth remembering.
   </p>
 
-  <h2 style="margin-top:35px">
-    Happy New Year! 🥂
+  <h2 style="margin-top:30px">
+    Happy New Year 2027! 🥂
   </h2>
 
   <p style="margin-top:25px">
-    With lots of warm wishes,<br>
+    With a little more affection than words can explain,<br>
     <strong style="color:#e8baff">
-      Someone wishing you the best 💜
+      Someone who really likes your smile 💜
     </strong>
   </p>
 
@@ -358,56 +294,54 @@ footer {
 </section>
 
 <footer>
-  Made with a little creativity and a lot of warmth. 💜
+  Somewhere in this universe, someone is smiling because of you. 💜
 </footer>
 
 
 <script>
 
-// PAGE NAVIGATION
+// NAVIGATION
 
-function go(id) {
+function go(id){
   document.getElementById(id).scrollIntoView({
-    behavior: "smooth"
+    behavior:"smooth"
   });
 }
 
 
-// ANIMATED STARS
+// STAR BACKGROUND
 
-const canvas = document.getElementById("stars");
-const ctx = canvas.getContext("2d");
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
 
-let stars = [];
+let stars=[];
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+function resizeCanvas(){
 
-  fireCanvas.width = window.innerWidth;
-  fireCanvas.height = window.innerHeight;
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
 
-  stars = Array.from({length:160}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 1.6 + .3,
-    a: Math.random() * 6,
-    speed: .01 + Math.random() * .025
+  fireCanvas.width=window.innerWidth;
+  fireCanvas.height=window.innerHeight;
+
+  stars=Array.from({length:160},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.6+.3,
+    a:Math.random()*6,
+    speed:.01+Math.random()*.025
   }));
 }
 
-function drawStars() {
+function drawStars(){
 
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  stars.forEach(s => {
+  stars.forEach(s=>{
 
-    s.a += s.speed;
-
-    ctx.globalAlpha =
-      (Math.sin(s.a) + 1) / 2;
-
-    ctx.fillStyle = "#ffffff";
+    s.a+=s.speed;
+    ctx.globalAlpha=(Math.sin(s.a)+1)/2;
+    ctx.fillStyle="#ffffff";
 
     ctx.beginPath();
     ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
@@ -415,140 +349,123 @@ function drawStars() {
 
   });
 
-  ctx.globalAlpha = 1;
-
+  ctx.globalAlpha=1;
   requestAnimationFrame(drawStars);
 }
 
 
-// PERSONAL MESSAGE WITH TYPING EFFECT
+// YOUR PERSONAL MESSAGE
 
-const message = `Hey! 💜
+const message = `Hey, you! ❤️
 
-As this beautiful new year begins, I just wanted to wish you something truly special.
+There's something I've been wanting to tell you, even though I've already shared a little about how I feel.
 
-May your days be filled with happiness, your heart with peace, and your life with beautiful surprises.
+Honestly, I miss those late-night calls, our random talks, and listening to your voice. Sometimes it's not even about what we talk about; it's just the happiness of talking to you that I miss.
 
-May every little dream you carry find its way towards becoming reality.
+I miss those little moments, the unexpected conversations, and the way a simple call could make an ordinary night feel special.
 
-Keep smiling, keep being yourself, and never stop shining.
+And your smile… I don't think you realise how much I like it. There's something about it that genuinely makes me happy.
 
-I'm genuinely glad our paths crossed. I hope 2027 gives you countless reasons to smile and memories worth cherishing.
+I know I've already told you that I like you, and I meant every word. I'm not expecting anything or trying to put you in an uncomfortable position. I just wanted you to know that those feelings are genuine.
 
-You deserve all the happiness in the world.
+Maybe 2027 will bring us more late-night conversations, more laughter, more beautiful memories, and perhaps a chance to become a little closer.
 
-Happy New Year! 🥰✨`;
+Whatever this year brings, I genuinely wish to see you happy. And if I get to be one of the reasons behind that smile, that would mean a lot to me.
 
-let messageStarted = false;
+Happy New Year, beautiful! ❤️✨`;
 
-function showMessage() {
+let messageStarted=false;
 
-  if(messageStarted) return;
+function showMessage(){
 
-  messageStarted = true;
+  if(messageStarted)return;
 
-  let i = 0;
+  messageStarted=true;
 
-  const element =
-    document.getElementById("typedMessage");
+  let i=0;
 
-  function type() {
+  const element=document.getElementById("typedMessage");
 
-    if(i < message.length) {
+  function type(){
 
-      element.textContent += message.charAt(i);
+    if(i<message.length){
 
+      element.textContent+=message.charAt(i);
       i++;
 
-      setTimeout(type,35);
-
+      setTimeout(type,30);
     }
-
   }
 
   type();
 }
 
 
-// FIREWORKS ANIMATION
+// FIREWORKS
 
-const fireCanvas =
-  document.getElementById("fireworks");
+const fireCanvas=document.getElementById("fireworks");
+const fctx=fireCanvas.getContext("2d");
 
-const fctx = fireCanvas.getContext("2d");
+let particles=[];
 
-let particles = [];
+function burst(){
 
-function burst() {
+  const x=Math.random()*window.innerWidth;
+  const y=Math.random()*window.innerHeight*.65;
 
-  const x = Math.random() * window.innerWidth;
-  const y = Math.random() * window.innerHeight * .65;
+  for(let i=0;i<65;i++){
 
-  for(let i=0;i<65;i++) {
-
-    const angle = Math.random() * Math.PI * 2;
-    const speed = Math.random() * 5 + 1;
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*5+1;
 
     particles.push({
-
       x:x,
       y:y,
-
-      vx:Math.cos(angle) * speed,
-      vy:Math.sin(angle) * speed,
-
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
       life:70,
-
       color:`hsl(${260+Math.random()*70},100%,75%)`
-
     });
-
   }
-
 }
 
-function animateFireworks() {
+function animateFireworks(){
 
-  fctx.clearRect(
-    0,0,fireCanvas.width,fireCanvas.height
-  );
+  fctx.clearRect(0,0,fireCanvas.width,fireCanvas.height);
 
-  particles.forEach(p => {
+  particles.forEach(p=>{
 
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += .04;
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=.04;
     p.life--;
 
-    fctx.globalAlpha = p.life / 70;
-    fctx.fillStyle = p.color;
+    fctx.globalAlpha=p.life/70;
+    fctx.fillStyle=p.color;
 
     fctx.beginPath();
     fctx.arc(p.x,p.y,2,0,Math.PI*2);
     fctx.fill();
-
   });
 
-  fctx.globalAlpha = 1;
+  fctx.globalAlpha=1;
 
-  particles = particles.filter(p => p.life > 0);
+  particles=particles.filter(p=>p.life>0);
 
   requestAnimationFrame(animateFireworks);
-
 }
 
-function celebrate() {
+function celebrate(){
 
-  for(let i=0;i<8;i++) {
-
+  for(let i=0;i<8;i++){
     setTimeout(burst,i*350);
-
   }
-
 }
 
 
 // START ANIMATIONS
+
+const fireCanvasReady=true;
 
 resizeCanvas();
 drawStars();
